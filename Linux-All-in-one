@@ -1,0 +1,1286 @@
+#sudo -i
+
+# root@65df435d66e49f94dccac77e:~#
+# username@hostname/servername:~#/$ [user type]
+
+# CLI = Command Line Interface
+
+BASIC CMD:
+  - sudo -i 
+  - ls: list [used to list the files and directories[folder]]
+  - pwd: present working directory
+  - date: to show date and time
+  - id: to know about the login username
+  - clear/ctrl+l: to clear a screen
+  - power off/shutdown: to stop the server
+  - hostname: to get server name
+  - echo: to print the string
+    -ex: 
+      - echo "Hello World"
+      - echo "Welcome to CloudBlitz"
+  - touch: to create a blank file
+    -ex: 
+      - touch file1.txt
+      - touch prog.java
+      - touch script.sh
+  - mkdir: make directory [to create empty directory]
+    -ex: 
+      - mkdir dir1
+      - mkdir data
+      - mkdir shyam
+      - mkdir ops
+
+
+=================================================================================================
+
+ex - useradd -u 9001 -c "Ramesh" -d /mnt -s /bin/bash ramesh
+
+
+
+Types of files:-
+  - Normal or regular file => file1.txt | -
+  - Directory => dir2 | d
+  - Link file =>
+  - Block Device => Storage related file
+  - Character Device =>
+  - Socket files => file related to process
+  - Normal pipe file
+ 
+
+ ==============================================================================
+
+
+
+- cd: change directory [to move location of cursor from one location to another]
+    ex: cd /home/mayur
+        cd /root
+        cd /lib
+        cd /mnt
+  - which: to get the location of binaries[command] 
+    ex: which touch
+        which mkdir  
+
+  - Linux File System Hierarchy:
+    - / : root directory
+    - /root: Home Directory for root[super user] user  
+    - /home/{username}: Home directory for other users ex /home/atul, /home/mayur, /home/vishal, /home/jitesh
+    - /tmp: it is used as Temporary directory 
+    - /bin: general binaries [here system stores the commands/binaries]
+    - /sbin: system binaries [here system stores the system commands/binaries]
+    - /media: cd drive attached in /media directory [external media device]
+    - /mnt: external storage device like pendrive [mnt = mount] [external storage device]
+    - /dev: Device files, we have bootable hardisk, and here we make partitions 
+    - /proc: process related infomation /pro
+c    - /boot: booting related files ex. kernel,bootload 
+    - /opt: add-on packages for additional softwares/packages
+    - /etc: default service configuration files has been stored in  - /etc #*
+    - /lib: supporing files for binaries are stored in libraries -  /lib
+
+
+=====================================================================================================
+
+
+
+- Basic to Adv CMD:
+    - cd: to move the cursor from one location to anothe
+      ex: cd /etc/ssh [it will take you to the defined path]  
+          cd .. [it will take me one location back]
+          cd [it will take you to the home directory of login user] #HW
+    - touch: is used to create the blank file  
+      ex: touch file1.txt #[it will create file1.txt blank file]
+          touch appdata{1..100}.txt #[it will create 100 files with name appdata1.txt, appdata2.txt]
+          touch /opt/{file1.txt,app.conf,nagpur.mp3} #[it will create multiple files in /opt location]
+
+    - history: this command will show the history of commands
+    - ^: [up arrow ]this will show you privious commands
+    - mkdir: it is used to create blank directory
+      ex: mkdir data [it will create directory with name data]
+          mkdir dir{1..10} [it will create 10 directories with name dir1, dir2]
+          mkdir -p India/MH/Pune/Kothrud [It will allow you to create series of directories , -p is for parent]
+          mkdir -v nagpur [it will show the execution process]
+  - File Operations:
+    - cat: [cat is used to read the files][dis, it will provide you complete file as an output]
+      ex: cat file1.txt
+          cat /etc/os-release
+    - head: 
+    - tail:       
+
+    - more/less - same work head/tail cmd
+
+
+
+
+MAN PAGES: it will show you detailed infomation about the command
+  - man touch
+  - man mkdir 
+  - mkdir --help it will show you basic infomation about the command
+  - touch --help
+
+
+=====================================================================================================
+
+
+
+cp: copy this command is used to copy files one location to another location  
+    syntax: cp <options> [source] [destination]
+    options:
+      -r : recursive
+      -v : verbose
+
+    ex:
+      files: 
+        cp /etc/passwd /mnt/
+        cp /etc/passwd . [use of this dot is as a current location]
+        cp /etc/ssh/sshd_config /home/mayur/ssh.txt [copy and rename the copied files]
+      dir:
+        cp -r /etc/ssh /mnt/ssh
+        cp -r /etc .
+        cp -rv /etc /root
+      final:
+        cp -rv /etc/passwd /mnt
+        cp -rv /etc/ssh /home/
+        cp -rv /etc/shadow .  
+        touch /mnt/file{1..10}.txt
+        cp -rv /mnt/*.txt /home [this will copy txt extensions files only]
+
+
+=====================================================================================================
+
+
+mv: 
+      - mv command is used to move files or directories from one location to another or rename the file and directories will
+      - syntax: mv <options> [source] [destination] 
+      - options: 
+        -v: verbose 
+      - ex: 
+        - mv file1.txt data1.txt [it will rename file from file1.txt to data1.txt] 
+        - mv dir1 webapp [it will rename direcory from dir1 to webapp]
+        - mv -v /etc/ssh /home/mayur/
+        - mv -v /home/mayur/ssh /etc/
+        - mv -v /home/mayur/ssh /etc/ssh_backup
+        - mv -v /etc/ssh_backup /etc/ssh
+
+    rm: 
+      - to remove [delete] files and directories from system
+      - syntax: rm <options> [file/directory]
+      - option: 
+        - r: recursive 
+        - v: verbose 
+         - f: force delete
+      - ex:
+        - rm file1.txt [this cmd will delete file1.txt]
+        - rm -r dir1 [this will delete directory and -r option is always required to delete direcory]
+        - rm -v file1.txt [this will delete the file with verbose]
+        - rm -v data.txt file1.txt movie.mp4
+        - rm -rv dir1 file1.txt [it will delete file and directory at the same time]
+        - rm -rvf file1.txt [it will delete file or directories forcefully]
+
+
+
+=====================================================================================================
+
+
+Editor:
+  VIM:
+    - COMMAND MODE:
+      - dd : to delete the current line
+      - <n>dd: to delete the n nos of lines ex. 5dd
+      - dw: to delete the current word
+      - <n>dw: to delete the n nos of words ex. 7dw
+      - yy: yy is used to yank(copy) the current line
+      - <n>yy: is used to yank(copy) the nos of lines ex. 7yy
+      - p: is used to paste yanked(copied) lines
+      - <n>p: it will paste the lines for nos of time ex. 10p, 90p
+      - yw: to yank(copy) single word on cursor
+      - <n>yw: to yank(copy) multiple words on cursor ex. 5yw
+      - cc:
+      - <n>cc:
+      - s:
+      - S:
+      - u: is for undo
+      - ctrl+r : is for Redo
+      - gg: to move cursor at first line
+      - <n>gg: to move cursor on specific line number ex. 12gg, 100gg, 90gg
+      - G[shitf+g]: to move cursor on last line
+      - /<word>: it will help you to find the word, ex /ssh, /key , press enter , n it will show you next string , N[shift+n] it will show you privious string
+      
+    - INSERT MODE:
+      - i : to get into insert mode from command mode on current cursor
+      - I[shift+i]: to get into insert mode at the beginning of line
+      - a: into insert mode with next single character
+      - A: into insert mode at the end of line
+      - o: insert into new below line  
+      - O[shitf+o]: insert into new above line
+      - esc+esc : to get outside insert mode on cursor which is command mode
+
+    - EX-MODE
+    - VISUAL MODE
+
+
+
+
+=====================================================================================================
+
+
+VIM:
+    - COMMAND MODE:
+      - dd : to delete the current line
+      - <n>dd: to delete the n nos of lines ex. 5dd
+      - dw: to delete the current word
+      - <n>dw: to delete the n nos of words ex. 7dw
+      - yy: yy is used to yank(copy) the current line
+      - <n>yy: is used to yank(copy) the nos of lines ex. 7yy
+      - p: is used to paste yanked(copied) lines
+      - <n>p: it will paste the lines for nos of time ex. 10p, 90p
+      - yw: to yank(copy) single word on cursor
+      - <n>yw: to yank(copy) multiple words on cursor ex. 5yw
+      - cc: it is used to cut [insert mode]
+      - <n>cc: it is going to cut number of lines [insert mode]
+      - s: to cut the specific character [insert mode]
+      - S: to cut the specific line [insert mode]
+      - u: is for undo
+      - ctrl+r : is for Redo
+      - gg: to move cursor at first line
+      - <n>gg: to move cursor on specific line number ex. 12gg, 100gg, 90gg
+      - G[shitf+g]: to move cursor on last line
+      - /<word>: it will help you to find the word, ex /ssh, /key , press enter , n it will show you next string , N[shift+n] it will show you privious string
+      
+    - INSERT MODE:
+      - i : to get into insert mode from command mode on current cursor
+      - I[shift+i]: to get into insert mode at the beginning of line
+      - a: into insert mode with next single character
+      - A: into insert mode at the end of line
+      - o: insert into new below line  
+      - O[shitf+o]: insert into new above line
+      - esc+esc : to get outside insert mode on cursor which is command mode
+
+    - EX-MODE:
+      :q - to quit without saving changes
+      :q! - to quit forcefully without saving changes
+      :w - save the changes and stay inside the file
+      :wq / x - save the changes and quit the file
+      :wq! / x! - save the changes and quit the file forcefully 
+      :set nu - it will set the line numbers
+      :set nonu - it will remove the line numbers
+      :<n> - to jump on specific line number ex. :12
+      :/word - it will help you to find the word, ex /ssh, /key , press enter , n it will show you next string , N[shift+n] it will show you privious string
+      :%s/<old>/<new>/g - it replace old word with new one ex. :%s/ssh/mayur/g
+      :!<command> - to execute any command without exiting from editor ex. :!mkdir dir1, :!touch file{1..100}.txt, :!rm -rf dir1 
+
+      
+    - VISUAL MODE
+      v: it is used to select the character that can be used yank(copy)  or cut or other operations
+      V[shitf+v]: it is used to select the line that can be used yank and cut or other operations
+      ctrl+v: select the block that can be used yank and cut or other operations
+      y,c,d:
+
+
+
+
+=====================================================================================================
+
+
+VIM:
+    - COMMAND MODE:
+      - dd : to delete the current line
+      - <n>dd: to delete the n nos of lines ex. 5dd
+      - dw: to delete the current word
+      - <n>dw: to delete the n nos of words ex. 7dw
+      - yy: yy is used to yank(copy) the current line
+      - <n>yy: is used to yank(copy) the nos of lines ex. 7yy
+      - p: is used to paste yanked(copied) lines
+      - <n>p: it will paste the lines for nos of time ex. 10p, 90p
+      - yw: to yank(copy) single word on cursor
+      - <n>yw: to yank(copy) multiple words on cursor ex. 5yw
+      - cc: it is used to cut [insert mode]
+      - <n>cc: it is going to cut number of lines [insert mode]
+      - s: to cut the specific character [insert mode]
+      - S: to cut the specific line [insert mode]
+      - u: is for undo
+      - ctrl+r : is for Redo
+      - gg: to move cursor at first line
+      - <n>gg: to move cursor on specific line number ex. 12gg, 100gg, 90gg
+      - G[shitf+g]: to move cursor on last line
+      - /<word>: it will help you to find the word, ex /ssh, /key , press enter , n it will show you next string , N[shift+n] it will show you privious string
+      
+    - INSERT MODE:
+      - i : to get into insert mode from command mode on current cursor
+      - I[shift+i]: to get into insert mode at the beginning of line
+      - a: into insert mode with next single character
+      - A: into insert mode at the end of line
+      - o: insert into new below line  
+      - O[shitf+o]: insert into new above line
+      - esc+esc : to get outside insert mode on cursor which is command mode
+
+    - EX-MODE:
+      :q - to quit without saving changes
+      :q! - to quit forcefully without saving changes
+      :w - save the changes and stay inside the file
+      :wq / x - save the changes and quit the file
+      :wq! / x! - save the changes and quit the file forcefully 
+      :set nu - it will set the line numbers
+      :set nonu - it will remove the line numbers
+      :<n> - to jump on specific line number ex. :12
+      :/word - it will help you to find the word, ex /ssh, /key , press enter , n it will show you next string , N[shift+n] it will show you privious string
+      :%s/<old>/<new>/g - it replace old word with new one ex. :%s/ssh/mayur/g
+      :!<command> - to execute any command without exiting from editor ex. :!mkdir dir1, :!touch file{1..100}.txt, :!rm -rf dir1 
+
+      
+    - VISUAL MODE
+      v: it is used to select the character that can be used yank(copy)  or cut or other operations
+      V[shitf+v]: it is used to select the line that can be used yank and cut or other operations
+      ctrl+v: select the block that can be used yank and cut or other operations
+
+
+
+=====================================================================================================
+
+User Management:
+  - Super User: a administrators or super user is an user who has all the permissions in system 
+  - System User: 
+  - Standard User: 
+
+  COMMANDS:
+    - su - <username>:
+      - to switch one user to another
+    - adduser: to create user we use this command
+      syntax: 
+        - adduser <username>
+        - ex: adduser ganesh
+    - userdel: to delete the user
+      options: 
+          -r : to delete user with there home directory
+      ex:
+          userdel ganesh : it will delete the user only
+          userdel -r ganesh: it will delete the user with his home directory
+
+    - changes after creating User:  
+      - all user information get stored in /etc/passwd 
+      - user get assigned a home directory in location /home/<username>
+      - adduser command copies all files from /etc/skel to /home/<username> i.e. .bashrc .profile and .bash_logout
+      - also useradd create a group with same username and there information is stored in /etc/group
+
+    /etc/passwd: 
+      - kartik      :      x    :   1003    : 1003      : Kartik,,, :/home/kartik:/bin/bash
+      - <username>  : <passwd>  :  <userid> : <groupid> : <comment> : <home dir> : <shell> 
+                      /etc/shadow
+
+      - 1: username
+      - 2: passwd which is redirected to /etc/shadow
+      - 3: userid which is unique identification number for each user
+      - 4: group id which is created with user
+      - 5: comment which provides additional information about user
+      - 6: home directory location is /home/<username>
+      - 7: shell, it shows the information about shell location /etc/shell  default shell is /bin/bash       
+
+        userid: -u
+        primary group: -g
+        comment: -c
+        home direcory: -d 
+        login shell: -s  ----------- usermod -s /bin/sh nayan
+        Secondary Group: -G
+        User Lock: -L
+
+usermod:
+
+
+
+
+
+=====================================================================================================
+
+groupadd: this command is used to add a group
+  - usermod:
+      ex: 
+        - usermod -a -G <group name> <username> # this command is going to add a user into specific group
+        - usermod -a -G dev kartik # this command is going to add a user kartik into group dev which dev will be secondary group for kartik and kartik group will be primary group for kartik user
+groupdel: this command is used to delete a group
+  - ex: groupdel dev # this command will delete the group and also automatically remove all secondary users from the group
+
+
+COMMANDS:
+    - su - <username>:
+      - to switch one user to another
+    - adduser: to create user we use this command
+      syntax: 
+        - adduser <username>
+        - ex: adduser ganesh
+    - userdel: to delete the user
+      options: 
+          -r : to delete user with there home directory
+      ex:
+          userdel ganesh : it will delete the user only
+          userdel -r ganesh: it will delete the user with his home directory
+
+    - changes after creating User:  
+      - all user information get stored in /etc/passwd 
+      - user get assigned a home directory in location /home/<username>
+      - adduser command copies all files from /etc/skel to /home/<username> i.e. .bashrc .profile and .bash_logout
+      - also useradd create a group with same username and there information is stored in /etc/group
+
+    /etc/passwd: 
+      - kartik      :      x    :   1003    : 1003      : Kartik,,, :/home/kartik:/bin/bash
+      - <username>  : <passwd>  :  <userid> : <groupid> : <comment> : <home dir> : <shell> 
+                      /etc/shadow
+
+      - 1: username
+      - 2: passwd which is redirected to /etc/shadow
+      - 3: userid which is unique identification number for each user
+      - 4: group id which is created with user
+      - 5: comment which provides additional information about user
+      - 6: home directory location is /home/<username>
+      - 7: shell, it shows the information about shell location /etc/shell  default shell is /bin/bash       
+usermod:
+        userid: -u
+        primary group: -g
+        comment: -c
+        home direcory: -d 
+        login shell: -s
+        Secondary Group: -G
+        User Lock: -L
+        User Unlock: -U
+
+
+
+
+=====================================================================================================
+
+
+Permissions:
+  CMD:
+    - ls -ltr / ll: to get information about file directories
+      ex: 
+        - ls -ltr file1.txt # file
+        - ls -ltd dir1 #dir
+        - ll file1.txt # file
+        - ll -d dir1 #dir
+file1.txt:
+    - USER/OWNER - root
+    - GROUP - root
+    - OTHERS - the user which is not part of owner or owne group or group of member it is called as other user
+
+
+Types Of Permissions[file]:
+  - Read[r] : the file can be opened / read the content inside the file
+  - Write[w] : We can change the contents inside the file / we can edit the file
+  - Execute[x] : We can run that file as an program
+
+Types Of Permissions[direcory]:
+  - Read[r] : We can list contents inside the directory
+  - Write[w] : We can create and delete contents inside the directory, even can modify permissions inside the directory 
+  - Execute[x]: I can go inside the directory
+
+-rw-r--r-- 1 root root 0 Mar 20 15:10 file1.txt  => default permission for file
+drwxr-xr-x 2 root root 4096 Mar 20 15:12 dir1/  => default permission for dir
+
+
+=====================================================================================================
+
+Permissions:
+  CMD:
+    - ls -ltr / ll: to get information about file directories
+      ex: 
+        - ls -ltr file1.txt # file
+        - ls -ltd dir1 #dir
+        - ll file1.txt # file
+        - ll -d dir1 #dir
+        - ls -l = use to check permission for user
+file1.txt:
+    - USER/OWNER - root
+    - GROUP - root
+    - OTHERS - the user which is not part of owner or owne group or group of member it is called as other user
+
+
+Types Of Permissions[file]:
+  - Read[r] : the file can be opened / read the content inside the file
+  - Write[w] : We can change the contents inside the file / we can edit the file
+  - Execute[x] : We can run that file as an program
+
+Types Of Permissions[direcory]:
+  - Read[r] : We can list contents inside the directory
+  - Write[w] : We can create and delete contents inside the directory, even can modify permissions inside the directory 
+  - Execute[x]: I can go inside the directory
+
+# -rw-r--r-- 1 root root 0 Mar 20 15:10 file1.txt  => default permission for file
+# drwxr-xr-x 2 root root 4096 Mar 20 15:12 dir1/  => default permission for dir
+Permission CMD: 
+  - chown: to change the user[owner] for file and directory
+    ex: 
+      - chown <owner to be changed> file/directory
+      - chown ubuntu file1.txt
+      - chown yogesh dir1
+      
+      - chown <user>:<group> file/directory
+      - chown yogesh:ops file1.txt
+    -R: -R is for recursive which is used to change the properties of parents and subdir/files at same time  
+      - chown -R ubuntu dir2
+      - chown -R suresh:dev dir2
+
+  - chgrp: to change the group for file and direcory
+    ex: 
+      - chgrp <groupname> file/directory
+      - chgrp dev file1.txt
+      - chgrp ops dir1 
+      - chgrp -R dev dir2
+
+  - chmod: to change the permissions for file and directory
+      - user: 
+          - chmod u+x file/dir
+          - chmod u-r file/dir
+          - chmod u=rwx file/dir
+          - chmod u-x file/dir
+          - chmod u-rx file/dir
+          - chmod -R u+rw dir
+
+      - group:
+          - chmod g+x file/dir
+          - chmod g-r file/dir
+          - chmod g=rwx file/dir
+          - chmod g-x file/dir
+          - chmod g-rx file/dir
+          - chmod -R g+rw dir  
+
+      - others:
+          - chmod o+x file/dir
+          - chmod o-r file/dir
+          - chmod o=rwx file/dir
+          - chmod o-x file/dir
+          - chmod o-rx file/dir
+          - chmod -R o+rw dir  
+
+      - allpermissions:
+          - chmod u+x,g=-,o+rw file1.txt
+          - chmod u-x,g+rwx,o-w dir1
+          - chmod -R u-x,g+rwx,o-w dir1    
+
+
+Octal No  Binary  Permission
+0                   ---
+1                   --X
+2                   -W-
+3                   -WX
+4                   R--
+5                   R-X
+6                   RW-
+7                   RWX
+
+
+4    2    1   0
+r    w    x   -       665   
+=====================================================================================================
+
+Permissions:
+  CMD:
+    - ls -ltr / ll: to get information about file directories
+      ex: 
+        - ls -ltr file1.txt # file
+        - ls -ltd dir1 #dir
+        - ll file1.txt # file
+        - ll -d dir1 #dir
+
+
+
+
+file1.txt:
+    - USER/OWNER - root
+    - GROUP - root
+    - OTHERS - the user which is not part of owner or owne group or group of member it is called as other user
+
+
+
+
+Types Of Permissions[file]:
+  - Read[r] : the file can be opened / read the content inside the file
+  - Write[w] : We can change the contents inside the file / we can edit the file
+  - Execute[x] : We can run that file as an program
+
+
+
+Types Of Permissions[direcory]:
+  - Read[r] : We can list contents inside the directory
+  - Write[w] : We can create and delete contents inside the directory, even can modify permissions inside the directory 
+  - Execute[x]: I can go inside the directory
+
+
+
+# -rw-r--r-- 1 root root 0 Mar 20 15:10 file1.txt  => default permission for file
+# drwxr-xr-x 2 root root 4096 Mar 20 15:12 dir1/  => default permission for dir
+Permission CMD: 
+  - chown: to change the user[owner] for file and directory
+    ex: 
+      - chown <owner to be changed> file/directory
+      - chown ubuntu file1.txt
+      - chown yogesh dir1
+      - chown <user>:<group> file/directory
+      - chown yogesh:ops file1.txt
+    -R: -R is for recursive which is used to change the properties of parents and subdir/files at same time  
+      - chown -R ubuntu dir2
+      - chown -R suresh:dev dir2
+
+
+
+  - chgrp: to change the group for file and direcory
+    ex: 
+      - chgrp <groupname> file/directory
+      - chgrp dev file1.txt
+      - chgrp ops dir1 
+      - chgrp -R dev dir2
+
+
+
+  - chmod: to change the permissions for file and directory
+      - user: 
+          - chmod u+x file/dir
+          - chmod u-r file/dir
+          - chmod u=rwx file/dir
+          - chmod u-x file/dir
+          - chmod u-rx file/dir
+          - chmod -R u+rw dir
+
+
+
+      - group:
+          - chmod g+x file/dir
+          - chmod g-r file/dir
+          - chmod g=rwx file/dir
+          - chmod g-x file/dir
+          - chmod g-rx file/dir
+          - chmod -R g+rw dir  
+
+
+
+      - others:
+          - chmod o+x file/dir
+          - chmod o-r file/dir
+          - chmod o=rwx file/dir
+          - chmod o-x file/dir
+          - chmod o-rx file/dir
+          - chmod -R o+rw dir  
+
+
+
+      - allpermissions:
+          - chmod u+x,g=-,o+rw file1.txt
+          - chmod u-x,g+rwx,o-w dir1
+          - chmod -R u-x,g+rwx,o-w dir1    
+
+
+
+Octal No  Binary  Permission
+0                   ---
+1                   --X  *
+2                   -W-  *
+3                   -WX
+4                   R--  *
+5                   R-X
+6                   RW-
+7                   RWX
+
+
+
+r = read 4
+w = write  2
+x = execute  1
+
+
+
+u+ => this will add the permission over previous permission
+u- => it will remove permission over previous permission
+u= => it will overight complete new permission over the permission
+
+
+
+chmod 0 0 0 file/directory
+chmod   
+
+
+
+Highest Permission for Directory: 777
+Highest Permission for File:      666
+
+
+root: 
+  - File: 644
+  - dir: 755
+
+
+standard user[ubuntu]:  
+  - File: 664
+  - dir: 775
+
+
+umask:
+  - root: 022
+  - standard: 002
+
+
+
+Setting Up Umasks: 
+  - root: 
+    - Dir:  777[dirfullpermission] - 022 = 755  
+    - File: 666[filefullpermission] - 022 = 644 
+  - Standard[ubuntu]:
+    - Dir:  777[dirfullpermission] - 002 = 775  
+    - File: 666[filefullpermission] - 002 = 664 
+
+
+
+Setting up temp umask:
+  - umask <valuel> 421
+  - ex: umask 003
+
+
+
+Setting up Permenent umask:
+  - goto user home direcory
+  - ls -a 
+  - vim .bashrc:
+    - goto last line of file
+    - write: umask 003
+    - save It
+  - sourch .bashrc
+
+
+
+=====================================================================================================
+
+Archiving and Compression:  
+  Archiving : Archiving is the process of combining multiple files and directories into single file which could have same or different sizes.
+  tar:
+    syntax: tar <options> <archive_filename>.tar <files/directory source>
+    options:
+      - c -> create an archive
+      - f -> file name
+      - v -> verbose
+      - t -> list the contents of the archive
+      - x -> to extract the contents inside the archive
+      - C -> extract the contents to specific direcory
+      - P -> Preserve the permissions of files/directory instide the archival while extracting
+    ex:
+      - tar -cf sample.tar /boot
+      - tar -cvf new.tar file1.txt file2.txt file3.txt file4.txt file5.txt # can be archive multiple files at same time
+      - tar -cvf new.tar *.txt
+      - tar -xvf new.tar # to extract the contents inside the archive
+      - tar -xvf etc.tar -C /home/ubuntu/ # to extract the contents inside the archive on specified path
+      - tar -xvPf etc.tar # to extract the contents inside the archive with same permissions
+ 
+
+
+  Compression:
+    #Compression reduce the size of file and directory
+    tar:
+      - gzip:
+          options:  
+            - z
+            - .gz
+          ex:
+            - tar -czvf boot.tar.gz /boot
+            - tar -xvf boot.tar.gz
+      - bzip2:
+          options:
+            - j
+            - .bz2
+          ex:
+            - apt update && apt-get install bzip2 -y #if any errors occurs while archiving
+            - tar -cjvf boot.tar.bz2 /boot
+            - tar -xvf boot.tar.bz2
+      - xz:
+          options:
+            - J
+            - .xz    
+          ex:
+            - tar -cJvf boot.tar.xz /boot
+            - tar -xvf boot.tar.xz    
+ 
+======================================================================
+root@66092bfae229593d40db370a:~# du -sh nayan.tar.gz
+830M    nayan.tar.gz
+
+root@66092bfae229593d40db370a:~# tar -cjf nayan.tar.bz2 /etc
+tar: Removing leading `/' from member names
+root@66092bfae229593d40db370a:~# du -sh nayan.tar.bz2
+834M    nayan.tar.bz2
+
+root@66092bfae229593d40db370a:~# tar -cJf nayan.tar.xz /etc
+tar: Removing leading `/' from member names
+root@66092bfae229593d40db370a:~# du -sh nayan.tar.xz 
+830M    nayan.tar.xz
+
+=====================================================================
+
+#HW zip archival+compression and extraction
+
+Syntax:         zip [options] [file_name.zip] [files_names]
+
+
+The syntax for Creating a zip file: zip [file_name.zip] [file_name]
+ex: zip nayan.zip /etc 
+
+ex: unzip nayan.zip /etc
+du -sh etc
+filesize - after zip - 4.0k 
+
+file size befor zip - 841mb
+du -sh /etc
+
+
+Options:   -d    -  Remove files from in zip     - zip -d myfile.zip hello7.c
+                   -u   -  Update/add a new file in zip    -    zip -u myfile.zip hello9.c
+                   -m  -  Move files into in zip - zip -m myfile.zip *.c
+                   -r    -  Recursively zip a directory in zip 
+                  -x    -  Exclude files from the zip           
+                  -v    -  Verbose mode         
+
+unzip :   unzip jayesh_gfg.zip
+
+
+
+=====================================================================================================
+
+
+
+  Search utilities:
+    - find:
+      syntax:
+        find <location> <options> <input>
+      options:
+        - name:
+          - find /snap -name os-release
+          - find /usr -name sshd_config
+          - find /etc -name os-release
+        - perm:
+          - find / -perm 711
+          - find / -perm 600
+        - user:
+          - find / -user mayur
+          - find / -user mail
+          - find / -user ganesh
+        - group:
+        - uid:
+          - find / -uid 1001
+        - gid:
+          - find / -gid 1002   
+        - executable:
+          - find /home -executable
+          - find / -executable -user mayur
+        - readable:
+          - find /root -readable
+          - find / -readable -group ops   
+        - writeable:
+          - find /etc/ssh -write
+          - find / -writeable -uid 1001
+        - type:
+          - c: character
+          - d: direcory
+          - p: pipe
+          - f: regular file
+          - l: symbolic link
+          - s: socket
+          ex:
+            - find / -user mayur -type d  - 
+            - find / -user mayur -type f  - 
+            - find / -type p  - 
+            - find / -type s  - 
+        - size:
+          - find / -size 10M  
+          - find / -size +10M  
+          - find / -size -10M
+        - amin:
+          - find /home/mayur/ -amin -1
+        - nouser: # the file or directory which is owned no user
+          - adduser gopal
+          - su - gopal
+          - touch file{1..10}.txt
+          - exit
+          - userdel gopal
+          - find / -nouse
+        - exec:
+          - find /etc -name sshd_config -exec cp -rv {} /root \;    
+                - find /home/shivam/file2 -name 22442244.txt -exec cp -rv {} /mnt \;
+          - find / -uid 1001 -exec rm -rf {} \; 
+               - find /home/shivam/file2 -name 2244.txt -exec rm -rf {} \;
+          - find /media/* -type d -exec rm -rf {} \;
+ 
+    - locate:
+        - locate sshd_config
+        - option:
+          - i: ignores upper case and lower case
+          - l: limiting the search results0.0.
+
+
+=====================================================================================================
+
+-
+ 
+ 
+ 
+sort:
+uniq:
+grep:
+  - i: to ingore cases
+  - r: to find in direcory for specific word
+redirecors:
+  > :
+  >>:   
+ 
+sudo: super user do
+
+
+=====================================================================================================
+
+
+Process:  
+  - Shell Jobs:
+    Foreground and Background Jobs:
+   - & : to run job in background ex. sleep 30& -> it will run my sleep job in background
+   - jobs: to see the background jobs run from the shell ex. jobs
+   - fg: bring the the last job or specific job with job id in foreground ex. fg -> it will bring last job in foreground, fg %2 -> it will bring job 2 in foreground
+   - Ctrl + z : it will stop the foreground job
+   - bg: it will resume the frozen jobs ex.bg %1 -> it will resume the which is stopped job by ctrl + z
+   - ctrl + c: it will cancel the foreground job
+ 
+  - Daemons:
+  Commands to manage all kind of processes:
+    top:
+    - PID: Process ID (Unique identifier for each running process)
+    - USER: Username of the user running the process
+    - PR: Priority of the process
+    - NI: Nice value of the process (User-space priority)
+    - VIRT: Virtual Memory Size (Total virtual memory used by the process)
+    - RES: Resident Set Size (Amount of physical memory used by the process)
+    - SHR: Shared Memory (Amount of shared memory used by the process)
+    - S: Process Status (Current status of the process)
+    - %CPU: Percentage of CPU usage (Percentage of CPU time consumed by the process)
+    - %MEM: Percentage of Memory Usage (Percentage of physical memory used by the process)
+    - TIME+: CPU Time (Total CPU time used by the process since it started)
+    - COMMAND: Command or executable associated with the process
+    ps:
+      - ps -aux:
+        - USER: This shows the username of the person running each process.
+        - PID: This stands for Process ID, which is a unique number assigned to each running process.
+        - %CPU: This shows how much of the CPU (the brain of the computer) each process is using.
+        - %MEM: This shows how much of the computer's memory (RAM) each process is using.
+        - VSZ: This is the Virtual Memory Size, which is the total amount of memory a process is using, including both RAM and swap space.
+        - RSS: This is the Resident Set Size, which is the amount of physical memory (RAM) a process is using.
+        - STAT: This shows the current status of each process (like running, sleeping, or waiting).
+        - START: This shows the time when each process started running.
+        - TIME: This shows how much CPU time each process has used since it started.
+        - COMMAND: This shows the command used to start each process.
+ 
+      - ps axjf: command displays a hierarchical tree structure of processes in a system, showing their relationships and attributes.
+      - ps -eLf: command displays a detailed list of all processes running on the system, including information about each thread associated with those processes.
+ 
+Process States:
+      - Running (R): Indicates that the process is "running" or "runnable" and is currently executing or waiting to execute on the CPU. It's actively participating in the CPU scheduling.
+      - Sleeping (S):  Stands for "interruptible sleep," showing that the process is waiting for an event to complete. Unlike "D," it can be interrupted by signals.
+      - Uninterruptible sleep (D): Stands for "uninterruptible sleep," typically indicating that the process is waiting for input/output (IO) operations to complete. It cannot be interrupted until the IO operation finishes.
+      - Zombie (z):  This means that the process has been terminated, but its parent process has not yet acknowledged its termination by using the wait() system call to retrieve its exit status. Zombie processes consume system resources until they are reaped by their parent process.
+      - Idle kernel thread(I): Represents an "Idle kernel thread," which signifies a kernel thread that's not actively performing any task but is ready to execute when necessary.
+  
+       For BSD formats and when the stat keyword is used, additional characters may be displayed:
+               <    high-priority (not nice to other users)
+               N    low-priority (nice to other users)
+               L    has pages locked into memory (for real-time and custom IO)
+               s    is a session leader
+               l    is multi-threaded (using CLONE_THREAD, like NPTL pthreads do)
+               +    is in the foreground process group
+ 
+ 
+  Working with processes:
+    - pgrep -a sleep: all processes running with sleep command ex. pgrep -a sshd
+    - pidof sleep : it will show all processes ids only for all sleep processes
+    - ps -aux | grep sleep:
+    - kill -9 `pidof sleep`: it will kill all process related to sleep
+    - killall sleep: it will kill all process related to sleep
+    - uptime: to get system load average
+      - ex: load average: 0.00, 0.00, 0.00
+                          1min  5min  15min
+ 
+    Kill : is used to kill the process
+    signals:
+      - 3: QUIT
+      - 9: KILL
+      - 15: TERM
+      - 19: STOP
+ 
+  Nice:
+    0 = Default value of process
+    - 20 : has highes-priority
+    19: lowest priority
+ 
+ 
+------
+apt update && apt install acl -y
+getfacl:
+setfacl -m:    
+
+
+====================================================================================================
+
+What is Nginx?
+Nginx is web server service for deploy and host and website of our application.
+Nginx installtion command ubuntu
+apt-get update -y
+apt-get install nginx -y
+systemctl restart nginx.service
+systemctl status nginx.service
+systemctl enable nginx.service
+systemctl stop nginx.service
+ 
+Docuemnt root directory
+/var/www/html/
+ 
+nginx configuration file path
+/etc/nginx/sites-enables/default
+has context menu
+
+
+
+====================================================================================================
+
+
+apt-get update -y            = machine update karva mte
+apt-get install nginx -y     = nginx na packet install karva mte
+systemctl restart nginx.service = 
+systemctl status nginx.service  = 
+
+
+
+====================================================================================================
+
+sudo apt update 
+sudo apt install nginx 
+sudo systemctl start nginx
+
+what is ssh?
+
+port 80 = http
+port443 = ?
+port 8080 = ?
+port 22 = ssh
+port 53 = ?
+
+private key, public key ?
+
+====================================================================================================
+
+====================================================================================================
+
+show databases ;
+create user samsung identified by 'admin&123' ;
+create database apple ; 
+use apple ;
+ 
+mysql -h localhost -u pritam -p
+ 
+CREATE TABLE Persons (
+    PersonID int,
+    LastName varchar(255),
+    FirstName varchar(255),
+    Address varchar(255),
+    City varchar(255)
+);
+ 
+
+
+ create user mahesh identified by 'admin' ;
+sudo mysql -h localhost -u mahesh -p
+
+
+INSERT INTO water  (no_bottle , colour_bottle, capacity_bottle)
+VALUES ('1', 'red', '500L');
+INSERT INTO water  (no_bottle , colour_bottle, capacity_bottle)
+VALUES ('2', 'blue', '500L');
+select * from water  ;
+ 
+create user pritam identified by 'keyboard' ;
+grant select on *.* to 'pritam' ;mysqldump -u [user name] –p [password] [options] [database_name] [tablename] > [dumpfilename.sq
+ 
+ 
+crud 
+grants create select Update delete  
+dev -> user ,
+ 
+ 
+user create 
+grant user
+db create 
+db drop 
+table create 
+insert
+ 
+ 
+mysqldump -h localhost -u pritam -pkeyboard bottle > bottle.sql
+ 
+mysqldump
+ 
+ 
+mysqldump -h localhost -u pritam -pkeyboard bottle > bottle.sql
+mysqldump -h localhost -u pritam -pkeyboard  --no-create-info  bottle > bottle.sql
+  mysqldump -h localhost -u pritam -pkeyboard  --no-data bottle > bottle.sql
+
+
+
+====================================================================================================
+
+
+
+
+====================================================================================================
+
+sudo apt install mriadb -y
+
+
+
+====================================================================================================
+
+
+#!/bin/bash
+apt update & apt install nginx -y
+echo "</h1> Welcome to Home Page of Gamma Server & Server id is $HOSTNAME </h1>" > /var/www/html/index.html
+echo "</h1> I am healthy $HOSTNAME </h1>" > /var/www/html/healthy_check.html
+systemctl start nginx
+systemctl enable nginx
+
+
+====================================================================================================
+
+#!/bin/bash
+apt update & apt install nginx -y
+echo "</h1> Welcome to Home Page of Gamma Server & Server id is $HOSTNAME </h1>" > /var/www/html/index.html
+systemctl start nginx
+systemctl enable nginx
+
+#!/bin/bash
+apt update & apt install nginx -y
+mkdir -p /var/www/html/laptop
+echo "<h1> Welcome to Laptop Page of Gamma Server & Server id is $HOSTNAME </h1>" > /var/www/html/laptop/index.html
+systemctl start nginx
+systemctl enable nginx
+
+#!/bin/bash
+apt update & apt install nginx -y
+mkdir -p /var/www/html/mobile
+echo "<h1> Welcome to Mobile Page of Gamma Server & Server id is $HOSTNAME </h1>" > /var/www/html/mobile/index.html
+systemctl start nginx
+systemctl enable nginx
+
+====================================================================================================
+
+====================================================================================================
+
+
+#!/bin/bash
+apt update & apt install nginx -y
+echo "<h1> Welcome to Home Page of Gamma Server & Server id is $HOSTNAME </h1>" > /var/www/html/index.html
+echo "<h1>I am healthy $HOSTNAME </h1>" > /var/www/html/health_check.html
+systemctl start nginx
+systemctl enable nginx
+ 
+ 
+#!/bin/bash
+apt update & apt install nginx -y
+mkdir -p /var/www/html/laptop
+echo "<h1> Welcome to Laptop Page of Gamma Server & Server id is $HOSTNAME </h1>" > /var/www/html/laptop/index.html
+systemctl start nginx
+systemctl enable nginx
+ 
+#!/bin/bash
+apt update & apt install nginx -y
+mkdir -p /var/www/html/mobile
+echo "<h1> Welcome to Mobile Page of Gamma Server & Server id is $HOSTNAME </h1>" > /var/www/html/mobile/index.html
+systemctl start nginx
+systemctl enable nginx
+ 
+has context menu
+
+
+====================================================================================================
+
+sudo apt install -y curl unzip
+curl -O https://s3.amazonaws.com/amazoncloudwatch-agent/ubuntu/amd64/latest/amazon-cloudwatch-agent.deb
+sudo dpkg -i -E ./amazon-cloudwatch-agent.deb
+ 
+vim cwagent-config.json
+ 
+{
+  "agent": {
+    "metrics_collection_interval": 60,
+    "logfile": "/opt/aws/amazon-cloudwatch-agent/logs/amazon-cloudwatch-agent.log"
+  },
+  "metrics": {
+    "namespace": "CustomNamespace",
+    "metrics_collected": {
+      "disk": {
+        "measurement": [
+          {"name": "used_percent", "rename": "DiskUsedPercent", "unit": "Percent"}
+        ],
+        "resources": [
+          "/"
+        ],
+        "ignore_file_system_types": [
+          "sysfs", "tmpfs"
+        ]
+      },
+      "mem": {
+        "measurement": [
+          {"name": "mem_used_percent", "rename": "MemoryUsedPercent", "unit": "Percent"}
+        ]
+      },
+      "exec": {
+        "measurement": [
+          {
+            "name": "MyCustomMetric",
+            "unit": "Count"
+          }
+        ],
+        "command": "/path/to/custom_metric_script.sh",
+        "execution_interval": 60
+      }
+    }
+  },
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          {
+            "file_path": "/var/log/syslog",
+            "log_group_name": "your-log-group",
+            "log_stream_name": "{instance_id}"
+          }
+        ]
+      }
+    }
+  }
+}
+ 
+sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
+    -a fetch-config -m ec2 -c file:./cwagent-config.json -s
+ 
+sudo /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -m ec2 -a status
+ 
+ 
+ 
+Logs Only
+{
+  "logs": {
+    "logs_collected": {
+      "files": {
+        "collect_list": [
+          {
+            "file_path": "/var/log/syslog",
+            "log_group_name": "your-log-group",
+            "log_stream_name": "{instance_id}"
+          }
+        ]
+      }
+    }
+  }
+}
+ 
+ 
+ 
+/var/log/nginx
+access.log  error.log
+
+
